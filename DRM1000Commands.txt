@@ -1,0 +1,83 @@
+DRM1000 Arduino Library – Command Reference
+
+1. Initialization & Setup
+
+Method	Command Code	Description
+initUART()	0x7F	Initializes communication with DRM1000 over UART. Must be called before anything else.
+begin(Serial2, rxPin, txPin, baud)	—	Sets up the ESP32 hardware serial port. Default baud = 921600.
+
+2. Tuning & Mode Control
+
+Method	Command Code	Description
+tuneFrequency(uint32_t freqHz)	0x04	Tune to a specific frequency (Hz).
+setMode(uint8_t mode)	0x05	Set demodulation mode: DRM, AM (wide/narrow), or FM.
+Use: MODE_DRM, MODE_FM_AMW, MODE_AMN.
+
+3. Volume & Audio Control
+
+Method	Command Code	Description
+volumeUp()	0x07	Increment volume by one step.
+volumeDown()	0x08	Decrement volume by one step.
+setVolume(uint8_t level)	0x1E	Directly set volume (0–100).
+
+4. Status & Monitoring
+
+Method	Command Code	Description
+getStatus()	0x0A	Retrieve module status (returns DRMStatus struct). Contains: valid, mode, drmSynced, facMER, rssi.
+
+5. Scanning & Presets
+
+Method	Command Code	Description
+startScan(uint32_t band = 0)	0x1A	Begin scanning for stations. band=0 means all bands.
+getScanResults()	0x1B	Returns a std::vector<DRMStation> list of stations {freqHz, mode}.
+recallStation(uint8_t index)	0x1C	Recall/tune to a stored station by index.
+storeStation(uint8_t index, uint32_t freqHz, uint8_t mode)	0x1D	Store a frequency/mode pair into module memory.
+
+
+
+initUART() → 0x7F
+
+tuneFrequency(freqHz) → 0x04
+
+setMode(mode) → 0x05
+
+volumeUp() / volumeDown() / setVolume(level) → 0x07, 0x08, 0x1E
+
+getStatus() → 0x0A
+
+startScan(), getScanResults(), recallStation(), storeStation() → 0x1A–0x1D
+
+
+resetModule()	0x03	Soft-reset DRM1000
+muteAudio(bool enable)	0x06	Mute/unmute audio
+getFirmwareInfo()	0x09	Retrieve firmware version string
+getTextMessage()	0x0B	Fetch DRM text (Journaline / announcements)
+getMDIData()	0x0C	Fetch multiplex MDI data
+getTimeDate()	0x0D	Get decoded broadcast time/date
+
+
+
+
+Full Command Set 
+
+Command	Method
+0x03	resetModule()
+0x04	tuneFrequency(freqHz)
+0x05	setMode(mode)
+0x06	muteAudio(enable)
+0x07	volumeUp()
+0x08	volumeDown()
+0x09	getFirmwareInfo()
+0x0A	getStatus()
+0x0B	getTextMessage()
+0x0C	getMDIData()
+0x0D	getTimeDate()
+0x1A	startScan()
+0x1B	getScanResults()
+0x1C	recallStation()
+0x1D	storeStation()
+0x1E	setVolume(level)
+0x7F	initUART()
+
+
+
