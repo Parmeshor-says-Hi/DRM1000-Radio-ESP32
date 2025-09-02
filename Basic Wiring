@@ -1,0 +1,25 @@
+WIRING (ESP32 to DRM1000) Please look at DRM1000 Datasheet by CML Micro for detailed description
+--------------------------
+3.3V   --->   VDD_3V1  (PIN 7  DRM1000)
+GND    --->   GND      (PIN 1  DRM1000)
+GPIO16 --->   TX       (PIN 32 DRM1000)
+GPIO17 --->   RX       (PIN 33 DRM1000)
+
+ESP32         LCD (I²C)
+--------------------------
+3.3V   --->   VCC
+GND    --->   GND
+GPIO21 --->   SDA
+GPIO22 --->   SCL
+
+ESP32         Buttons
+--------------------------
+GPIO0  ---> Band Select        (cycle DRM/MW/FM)
+GPIO2  ---> View Select        (Status / Messages)
+GPIO4  ---> Scan               (start scanning band)
+GPIO5  ---> Next Station       (increment index)
+GPIO18 ---> Previous Station   (decrement index)
+
+ESP32	      Potentiometer
+--------------------------
+A0 -------> Potentiometer       (Volume)
